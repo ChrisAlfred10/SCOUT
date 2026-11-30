@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """
 SCOUT - Public Professional Intelligence Tool
@@ -31,6 +30,7 @@ TIMEOUT = 15
 MAX_RESULTS_PER_QUERY = 10
 MAX_PAGES_TO_EXTRACT = 5
 
+# Providers are attempted in this order.
 SEARCH_BACKENDS = [
     "google",
     "brave",
@@ -67,12 +67,14 @@ SENSITIVE_TERMS = {
     "social security",
 }
 
+
 # ============================================================
 # TEXT UTILITIES
 # ============================================================
 
 def clean_text(text, limit=3500):
     return re.sub(r"\s+", " ", text or "").strip()[:limit]
+
 
 def is_allowed_url(url):
     try:
@@ -91,12 +93,14 @@ def is_allowed_url(url):
     except Exception:
         return False
 
+
 def validate_query(name, context):
     query = f"{name} {context}".lower()
 
     return not any(
         term in query for term in SENSITIVE_TERMS
     )
+
 
 # ============================================================
 # ROBOTS.TXT POLICY
@@ -127,6 +131,7 @@ def robots_allows(url):
     except requests.RequestException:
         return False
 
+
 # ============================================================
 # PUBLIC PAGE EXTRACTION
 # ============================================================
@@ -152,6 +157,7 @@ def fetch_public_page(url):
 
         response.raise_for_status()
 
+        # Check the final redirected URL too.
         if not is_allowed_url(response.url):
             return None
 
@@ -199,6 +205,7 @@ def fetch_public_page(url):
     except requests.RequestException:
         return None
 
+
 # ============================================================
 # SEARCH ENGINE WITH PROVIDER FALLBACK
 # ============================================================
@@ -223,6 +230,7 @@ def search_one_provider(ddgs, query, backend):
         )
 
         return []
+
 
 def search_public_sources(name, context):
 
@@ -251,6 +259,7 @@ def search_public_sources(name, context):
 
                 query_results = []
 
+                # Try providers one by one.
                 for backend in SEARCH_BACKENDS:
 
                     console.print(
@@ -310,6 +319,7 @@ def search_public_sources(name, context):
 
     return results
 
+
 # ============================================================
 # ASCII SPIDER + SCOUT LOGO
 # ============================================================
@@ -357,15 +367,7 @@ def render_logo():
         "        Search Fallback   : ENABLED",
     ]
 
-    # Center the complete spider + SCOUT artwork.
     left_width = max(len(line) for line in spider) + 5
-    right_width = max(len(line) for line in scout)
-    artwork_width = left_width + right_width
-
-    left_padding = max(
-        0,
-        (console.width - artwork_width) // 2
-    )
 
     for i in range(max(len(spider), len(scout))):
 
@@ -373,15 +375,11 @@ def render_logo():
         right = scout[i] if i < len(scout) else ""
 
         console.print(
-            Text(
-                " " * left_padding
-                + left.ljust(left_width)
-                + right,
-                style="white",
-            )
+            Text(left.ljust(left_width) + right, style="white")
         )
 
     console.print()
+
 
 def show_banner():
 
@@ -406,6 +404,7 @@ def show_banner():
         "[dim]SCOUT uses public web sources and respects robots.txt. "
         "Do not use it to collect sensitive personal information.[/dim]\n"
     )
+
 
 # ============================================================
 # STATUS
@@ -466,6 +465,7 @@ def show_status():
         + " → ".join(SEARCH_BACKENDS)
     )
 
+
 # ============================================================
 # DISPLAY RESULTS
 # ============================================================
@@ -507,6 +507,7 @@ def display_search_results(results):
         )
 
     console.print(table)
+
 
 # ============================================================
 # PAGE EXTRACTION
@@ -556,6 +557,7 @@ def extract_pages(results):
 
     return extracted
 
+
 # ============================================================
 # JSON REPORT
 # ============================================================
@@ -595,6 +597,7 @@ def save_report(name, context, results, extracted, output):
         )
 
     return output_path
+
 
 # ============================================================
 # MAIN INVESTIGATION
@@ -638,6 +641,7 @@ def run_search(name, context, output, search_only=False):
 
     display_search_results(results)
 
+    # Do not attempt extraction if search returned nothing.
     if search_only or not results:
 
         extracted = []
@@ -675,6 +679,7 @@ def run_search(name, context, output, search_only=False):
 
     console.print()
     console.print(summary)
+
 
 # ============================================================
 # INTERACTIVE CLI
@@ -792,6 +797,7 @@ def interactive_mode():
 
             break
 
+
 # ============================================================
 # COMMAND LINE ARGUMENTS
 # ============================================================
@@ -842,6 +848,7 @@ def main():
     else:
 
         interactive_mode()
+
 
 if __name__ == "__main__":
 
