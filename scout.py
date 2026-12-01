@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 """
 SCOUT - Public Professional Intelligence Tool
@@ -327,25 +328,25 @@ def search_public_sources(name, context):
 def render_logo():
 
     spider = [
-        r"               ,:'   ,d$$??::.     ,, d?",
-        r"             J'  ,$$$Z$$Ii:.   ª°",
-        r"            d7  j$$Z$$Sii:·. d'",
-        r"            ?p  SS$$$S?i:·. $'",
+        r"               ,:'   ,d$$??::.    ,,''' ",
+        r"             J'  ,$$$Z$$Ii:...  ª°",
+        r"            d7  j$$Z$$Sii:·.. d'",
+        r"            ?p  SS$$$S?i:·.  $'",
         r"             °:?$Z$8S?:'  .$'",
         r"           dp,  `ª?S?i:' ,°",
         r"          ? ¨ª?,oS%.¨   ·",
         r"       ,g%¬,.j$$$?i:·,iS$jp _",
         r"      ·?  ` 7ª?Si:' ¬.       ¨¨`ª?p,¬·.",
-        r"    j7   ,p:jb¨47·,j`47'",
+        r"    j7   ,p: 0¨0·,j`47'",
         r"  d'  .47'  ?¨¨?  d7'   `$:",
         r" ?  j:'     `  '  `j?     `jL",
         r" :  :ª'             sL       `?k",
         r" ·  :?               `jb        ¨j,_",
         r"    j'                  ?k         `ª:,",
-        r"    i                     `?.           \"·",
-        r"    :                        :k",
-        r"    ·                         `°.",
-        r"                                 `·",
+        r"    i                     `?.           ",
+        r"    :                        '",
+        r"    ·                         ",
+        r"                                 ",
     ]
 
     scout = [
